@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+
+# Virtual environment
+venv/
+env/
+.virtualenvs/
+
+# Database
+*.sqlite3
+db.sqlite3
+
+# Static files (собранные, исходники нужны)
+staticfiles/
+
+# IDE
+.vscode/
+.idea/
+
+# Django
+*.log
+*.pot
+*.pyc
+
+# PythonAnywhere specific
+*.wsgi
+*.db
+
+# Secrets
+*.env
+*.pem

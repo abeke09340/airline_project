@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рейс {{ flight.origin.code }} → {{ flight.destination.code }}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'flights/css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <!-- НАВИГАЦИОННАЯ ПАНЕЛЬ -->
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 15px 40px; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <a href="{% url 'index' %}" style="color: white; text-decoration: none; font-weight: bold;">✈️ Backend Airlines</a>
+            </div>
+            <div>
+                {% if user.is_authenticated %}
+                    <span style="color: white; margin-right: 15px;">👋 Привет, {{ user.username }}!</span>
+                    <a href="{% url 'logout' %}" class="btn btn-outline" style="background: rgba(255,255,255,0.2); color: white; border-color: white;">Выйти</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-outline" style="background: rgba(255,255,255,0.2); color: white; border-color: white;">Войти</a>
+                    <a href="{% url 'register' %}" class="btn btn-primary" style="margin-left: 10px; background: #00a8e8;">Регистрация</a>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="header">
+            <h1>✈️ {{ flight.origin.city }} ({{ flight.origin.code }}) → {{ flight.destination.city }} ({{ flight.destination.code }})</h1>
+            <p>Длительность полета: {{ flight.duration }} минут</p>
+        </div>
+        
+        <div class="content">
+            <div class="card" style="text-align: center;">
+                <h2>🎫 Информация о рейсе</h2>
+                <p style="font-size: 24px; margin: 20px 0;">
+                    Свободных мест: 
+                    {% if flight.available_seats > 50 %}
+                        <span class="badge badge-success">{{ flight.available_seats }} / {{ flight.capacity }}</span>
+                    {% else %}
+                        <span class="badge badge-warning">{{ flight.available_seats }} / {{ flight.capacity }}</span>
+                    {% endif %}
+                </p>
+            </div>
+            
+            <div class="card">
+                <h2>👥 Забронированные пассажиры</h2>
+                <ul class="passenger-list">
+                    {% for passenger in booked_passengers %}
+                        <li>✈️ {{ passenger }}</li>
+                    {% empty %}
+                        <li>😊 Нет бронирований</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            
+            <div style="text-align: center;">
+                {% if flight.available_seats > 0 %}
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'booking_page' flight.id %}" class="btn btn-success" style="font-size: 18px; padding: 15px 30px;">
+                            🎟️ Забронировать билет
+                        </a>
+                    {% else %}
+                        <div class="card" style="background: #fff3cd;">
+                            <p>🔒 Для бронирования билетов, пожалуйста, <a href="{% url 'login' %}">войдите</a> или <a href="{% url 'register' %}">зарегистрируйтесь</a>.</p>
+                        </div>
+                    {% endif %}
+                {% else %}
+                    <div class="card" style="background: #ffe6e6; color: #e74c3c;">
+                        ❌ Извините, все места забронированы
+                    </div>
+                {% endif %}
+                <br><br>
+                <a href="{% url 'index' %}" class="btn btn-outline">← Назад к списку рейсов</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

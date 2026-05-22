@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бронирование подтверждено!</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'flights/css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✅ Бронирование подтверждено!</h1>
+            <p>Спасибо за выбор SkyWings Airlines</p>
+        </div>
+        
+        <div class="content">
+            <div class="booking-code">
+                {{ booking.booking_code }}
+            </div>
+            <p style="text-align: center; margin: 10px 0 20px;">
+                ✨ Сохраните этот код для управления бронированием
+            </p>
+            
+            <div class="card">
+                <h2>📋 Детали бронирования</h2>
+                <p><strong>Пассажир:</strong> {{ booking.passenger.name }}</p>
+                <p><strong>Email:</strong> {{ booking.passenger.email }}</p>
+                <p><strong>Рейс:</strong> {{ booking.flight.origin.city }} → {{ booking.flight.destination.city }}</p>
+                <p><strong>Длительность:</strong> {{ booking.flight.duration }} минут</p>
+                <p><strong>Код бронирования:</strong> <strong>{{ booking.booking_code }}</strong></p>
+            </div>
+            
+            <div style="text-align: center;">
+                <a href="{% url 'index' %}" class="btn btn-primary">🏠 На главную</a>
+                <a href="{% url 'manage_booking' %}" class="btn btn-outline">🔍 Управление бронированием</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

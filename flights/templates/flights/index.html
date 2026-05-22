@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backend Airlines | Главная</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'flights/css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <!-- ВСЯ НАВИГАЦИЯ + ПРОМОКОД ПОДТЯГИВАЮТСЯ ИЗ ОТДЕЛЬНОГО ФАЙЛА -->
+        {% include 'flights/navbar.html' %}
+        
+        <!-- ЗАГОЛОВОК -->
+        <div class="header">
+            <h1>✈️ Backend Airlines</h1>
+            <p>Ваше путешествие начинается здесь</p>
+        </div>
+        
+        <!-- ОСНОВНОЙ КОНТЕНТ С РЕЙСАМИ -->
+        <div class="content">
+            <div class="section">
+                <h2>✨ Доступные рейсы</h2>
+                
+                <table class="flight-table">
+                    <thead>
+                        <tr>
+                            <th>Откуда</th>
+                            <th>Куда</th>
+                            <th>Длительность</th>
+                            <th>Детали</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for flight in flights %}
+                        <tr>
+                            <td>
+                                <a href="{% url 'airport_detail' flight.origin.id %}" style="text-decoration: none; color: #007bff;">
+                                    <strong>{{ flight.origin.city }}</strong><br>
+                                    <small>({{ flight.origin.code }})</small>
+                                </a>
+                            </td>
+                            <td>
+                                <a href="{% url 'airport_detail' flight.destination.id %}" style="text-decoration: none; color: #007bff;">
+                                    <strong>{{ flight.destination.city }}</strong><br>
+                                    <small>({{ flight.destination.code }})</small>
+                                </a>
+                            </td>
+                            <td>
+                                {{ flight.duration }} мин
+                            </td>
+                            <td>
+                                <a href="{% url 'flight_detail' flight.id %}" class="btn btn-primary">Подробнее</a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" style="text-align: center;">Нет доступных рейсов</a></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- УПРАВЛЕНИЕ БРОНИРОВАНИЕМ -->
+            <div style="text-align: center; margin-top: 30px;">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'manage_booking' %}" class="btn btn-success" style="background: #28a745; color: white; text-decoration: none; padding: 12px 25px; border-radius: 8px; display: inline-block;">🔍 Управление бронированием</a>
+                {% else %}
+                    <div class="card" style="background: #fff3cd; padding: 15px; border-radius: 8px;">
+                        <p style="margin: 0;">🔒 Для бронирования билетов, пожалуйста, <a href="{% url 'login' %}" style="color: #007bff;">войдите</a> или <a href="{% url 'register' %}" style="color: #007bff;">зарегистрируйтесь</a>.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

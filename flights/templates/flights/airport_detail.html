@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ airport.city }} Airport</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'flights/css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛬 {{ airport.city }} ({{ airport.code }})</h1>
+            <p>Международный аэропорт</p>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+                <h2>🛫 Вылеты из {{ airport.city }}</h2>
+                <ul class="passenger-list">
+                    {% for flight in departures %}
+                    <li>
+                        <strong>→ {{ flight.destination.city }} ({{ flight.destination.code }})</strong>
+                        <br>
+                        <small>Длительность: {{ flight.duration }} мин | 
+                        <a href="{% url 'flight_detail' flight.id %}">Детали рейса →</a></small>
+                    </li>
+                    {% empty %}
+                    <li>Нет вылетающих рейсов</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>🛬 Прилеты в {{ airport.city }}</h2>
+                <ul class="passenger-list">
+                    {% for flight in arrivals %}
+                    <li>
+                        <strong>← {{ flight.origin.city }} ({{ flight.origin.code }})</strong>
+                        <br>
+                        <small>Длительность: {{ flight.duration }} мин | 
+                        <a href="{% url 'flight_detail' flight.id %}">Детали рейса →</a></small>
+                    </li>
+                    {% empty %}
+                    <li>Нет прилетающих рейсов</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            
+            <a href="{% url 'index' %}" class="btn btn-outline" style="display: block; text-align: center;">
+                ← На главную
+            </a>
+        </div>
+    </div>
+</body>
+</html>

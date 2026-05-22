@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ошибка</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'flights/css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚠️ Ошибка</h1>
+            <p>Что-то пошло не так</p>
+        </div>
+        
+        <div class="content">
+            <div class="card" style="text-align: center; background: #ffe6e6;">
+                <p style="color: #e74c3c; font-size: 18px;">{{ message }}</p>
+            </div>
+            
+            <div style="text-align: center;">
+                <a href="javascript:history.back()" class="btn btn-primary">↺ Попробовать снова</a>
+                <a href="{% url 'index' %}" class="btn btn-outline">🏠 На главную</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

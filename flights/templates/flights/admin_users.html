@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Управление пользователями - Backend Airlines</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'flights/css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        {% include 'flights/navbar.html' %}
+        
+        <div class="header">
+            <h1>👥 Управление пользователями</h1>
+            <p>Административная панель</p>
+        </div>
+        
+        <div class="content">
+            <div style="margin-bottom: 20px;">
+                <a href="{% url 'admin_user_create' %}" class="btn btn-success">➕ Создать нового пользователя</a>
+            </div>
+            
+            <div class="card">
+                <h2>📋 Все пользователи</h2>
+                <table class="flight-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Имя пользователя</th>
+                            <th>Email</th>
+                            <th>Статус</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for u in users %}
+                        <tr>
+                            <td>{{ u.id }}</a></td>
+                            <td>{{ u.username }}</a></td>
+                            <td>{{ u.email|default:"—" }}</a></td>
+                            <td>
+                                {% if u.is_superuser %}
+                                    <span class="badge badge-warning">Админ</span>
+                                {% else %}
+                                    <span class="badge badge-success">Пользователь</span>
+                                {% endif %}
+                            </a></td>
+                            <td>
+                                <a href="{% url 'admin_user_edit' u.id %}" class="btn btn-primary">✏️ Редактировать</a>
+                                {% if u != user %}
+                                    <a href="{% url 'admin_user_delete' u.id %}" class="btn btn-danger" onclick="return confirm('Удалить пользователя {{ u.username }}?')">🗑️ Удалить</a>
+                                {% endif %}
+                            </a></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            
+            <br>
+            <a href="{% url 'index' %}" class="btn btn-outline">← На главную</a>
+        </div>
+    </div>
+</body>
+</html>

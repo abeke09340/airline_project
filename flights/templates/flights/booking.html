@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бронирование рейса</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'flights/css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎫 Оформление бронирования</h1>
+            <p>{{ flight.origin.city }} → {{ flight.destination.city }}</p>
+        </div>
+        
+        <div class="content">
+            <div class="card">
+                <h2>Информация о рейсе</h2>
+                <p><strong>Откуда:</strong> {{ flight.origin.city }} ({{ flight.origin.code }})</p>
+                <p><strong>Куда:</strong> {{ flight.destination.city }} ({{ flight.destination.code }})</p>
+                <p><strong>Длительность:</strong> {{ flight.duration }} минут</p>
+                <p><strong>Свободные места:</strong> 
+                    <span class="badge badge-{% if flight.available_seats > 0 %}success{% else %}danger{% endif %}">
+                        {{ flight.available_seats }}
+                    </span>
+                </p>
+            </div>
+            
+            {% if error %}
+            <div class="card" style="background: #ffe6e6; border-left: 4px solid #e74c3c;">
+                <p style="color: #e74c3c;">❌ {{ error }}</p>
+            </div>
+            {% endif %}
+            
+            <form method="post" style="margin-top: 20px;">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="name">👤 Ваше имя</label>
+                    <input type="text" class="form-control" id="name" name="name" required placeholder="Иван Иванов">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">📧 Email</label>
+                    <input type="email" class="form-control" id="email" name="email" required placeholder="ivan@example.com">
+                </div>
+                
+                <button type="submit" class="btn btn-success" style="width: 100%; padding: 12px;">
+                    ✅ Подтвердить бронирование
+                </button>
+            </form>
+            
+            <br>
+            <a href="{% url 'flight_detail' flight.id %}" class="btn btn-outline" style="display: block; text-align: center;">
+                ← Отмена
+            </a>
+        </div>
+    </div>
+</body>
+</html>

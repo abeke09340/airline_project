@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Управление бронированием</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'flights/css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔍 Управление бронированием</h1>
+            <p>Введите код бронирования для просмотра деталей</p>
+        </div>
+        
+        <div class="content">
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="booking_code">📝 Код бронирования</label>
+                    <input type="text" class="form-control" id="booking_code" name="booking_code" 
+                           placeholder="Введите 6-значный код" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    🔍 Найти бронирование
+                </button>
+            </form>
+            
+            {% if booking %}
+            <div class="card" style="margin-top: 30px;">
+                <h2>📋 Детали бронирования</h2>
+                <p><strong>👤 Пассажир:</strong> {{ booking.passenger.name }}</p>
+                <p><strong>📧 Email:</strong> {{ booking.passenger.email }}</p>
+                <p><strong>✈️ Рейс:</strong> {{ booking.flight.origin.city }} → {{ booking.flight.destination.city }}</p>
+                <p><strong>⏱️ Длительность:</strong> {{ booking.flight.duration }} минут</p>
+                <p><strong>🔑 Код бронирования:</strong> <strong>{{ booking.booking_code }}</strong></p>
+            </div>
+            {% endif %}
+            
+            <br>
+            <a href="{% url 'index' %}" class="btn btn-outline" style="display: block; text-align: center;">
+                ← На главную
+            </a>
+        </div>
+    </div>
+</body>
+</html>

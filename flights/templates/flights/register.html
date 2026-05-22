@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'flights/css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📝 Регистрация</h1>
+            <p>Создайте аккаунт для бронирования билетов</p>
+        </div>
+        
+        <div class="content">
+            <form method="post" style="max-width: 400px; margin: 0 auto;">
+                {% csrf_token %}
+                
+                {% if form.errors %}
+                <div class="card" style="background: #ffe6e6; margin-bottom: 20px;">
+                    {% for field in form %}
+                        {% for error in field.errors %}
+                            <p style="color: #e74c3c;">❌ {{ error }}</p>
+                        {% endfor %}
+                    {% endfor %}
+                </div>
+                {% endif %}
+                
+                <div class="form-group">
+                    <label for="username">👤 Имя пользователя</label>
+                    <input type="text" class="form-control" id="username" name="username" required>
+                    <small style="color: #666;">Обязательное поле. Только буквы, цифры и @/./+/-/_.</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password1">🔑 Пароль</label>
+                    <input type="password" class="form-control" id="password1" name="password1" required>
+                    <small style="color: #666;">Пароль должен содержать не менее 8 символов.</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password2">🔑 Подтверждение пароля</label>
+                    <input type="password" class="form-control" id="password2" name="password2" required>
+                </div>
+                
+                <button type="submit" class="btn btn-success" style="width: 100%;">
+                    Зарегистрироваться
+                </button>
+            </form>
+            
+            <p style="text-align: center; margin-top: 20px;">
+                Уже есть аккаунт? <a href="{% url 'login' %}" style="color: #007bff;">Войти</a>
+            </p>
+            
+            <br>
+            <a href="{% url 'index' %}" class="btn btn-outline" style="display: block; text-align: center;">
+                ← На главную
+            </a>
+        </div>
+    </div>
+</body>
+</html>
